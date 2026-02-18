@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday!</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #3a0ca3, #7209b7);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 55px;
+            margin-top: 50px;
+            background: linear-gradient(to right, gold, pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+        #countdown {
+            font-size: 28px;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .letter-box {
+            width: 70%;
+            margin: 80px auto;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+            font-size: 22px;
+            line-height: 35px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .decor {
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="decor">🎉 ✨ 🎂 ✨ 🎉</div>
+
+<h1>Happy Birthday My Favorite Human 💖</h1>
+
+<div id="countdown"></div>
+
+<div class="letter-box">
+    My Dearest Bestie 💕
+
+    You are sunshine wrapped in human form.
+    The laughter, the chaos, the memories —
+    everything feels magical with you.
+
+    May this year bring you
+    endless happiness,
+    unstoppable success,
+    and more cake than you can eat 🍰😂
+
+    Thank you for being my forever person.
+    I’m always with you — no matter what ❤️
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+    // Countdown Timer
+    var birthday = new Date("March 25, 2026 00:00:00").getTime();
+
+    var x = setInterval(function() {
+        var now = new Date().getTime();
+        var distance = birthday - now;
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            "⏳ " + days + "d " + hours + "h "
+            + minutes + "m " + seconds + "s ";
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("countdown").innerHTML =
+                "🎉 IT'S YOUR DAYYYYY 🎉";
+        }
+    }, 1000);
+
+
+    // Fireworks Animation
+    var canvas = document.getElementById("fireworks");
+    var ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    function Firework() {
+        this.x = random(0, canvas.width);
+        this.y = random(0, canvas.height / 2);
+        this.radius = random(2, 4);
+        this.color = "hsl(" + random(0, 360) + ", 100%, 60%)";
+        this.life = 100;
+    }
+
+    var fireworks = [];
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (Math.random() < 0.08) {
+            fireworks.push(new Firework());
+        }
+
+        fireworks.forEach((f, i) => {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            ctx.fillStyle = f.color;
+            ctx.fill();
+            f.life--;
+
+            if (f.life <= 0) {
+                fireworks.splice(i, 1);
+            }
+        });
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
+
