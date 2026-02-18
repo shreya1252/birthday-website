@@ -1,53 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Happy Birthday!</title>
+    <title>For You ❤️</title>
 
     <style>
         body {
             margin: 0;
             padding: 0;
+            font-family: 'Georgia', serif;
             text-align: center;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1e1e2f, #3a0ca3, #7209b7);
-            background-size: 400% 400%;
-            animation: gradientBG 10s ease infinite;
             color: white;
+            background: linear-gradient(135deg, #2b1055, #7597de);
             overflow-x: hidden;
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
         h1 {
-            font-size: 55px;
             margin-top: 50px;
-            background: linear-gradient(to right, gold, pink);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 50px;
+            color: #ffccd5;
             text-shadow: 0 0 20px rgba(255,255,255,0.6);
         }
 
         #countdown {
-            font-size: 28px;
-            margin-top: 20px;
-            letter-spacing: 2px;
+            font-size: 26px;
+            margin-top: 10px;
         }
 
-        .letter-box {
+        .card {
             width: 70%;
             margin: 80px auto;
             padding: 40px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
-            font-size: 22px;
-            line-height: 35px;
-            animation: fadeIn 3s ease-in-out;
+            border-radius: 25px;
+            background: rgba(255, 192, 203, 0.15);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 40px rgba(255, 182, 193, 0.6);
+            font-size: 24px;
+            line-height: 36px;
+            animation: fadeIn 2s ease-in-out;
         }
 
         @keyframes fadeIn {
@@ -55,56 +44,71 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        canvas {
+        .hearts {
             position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
             top: 0;
             left: 0;
             z-index: -1;
         }
 
-        .decor {
-            font-size: 30px;
-            animation: float 3s ease-in-out infinite alternate;
+        .heart {
+            position: absolute;
+            color: pink;
+            animation: float 6s infinite;
         }
 
         @keyframes float {
-            from { transform: translateY(0px); }
-            to { transform: translateY(-10px); }
+            0% { transform: translateY(100vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
         }
-
     </style>
 </head>
 
 <body>
 
-<div class="decor">🎉 ✨ 🎂 ✨ 🎉</div>
-
-<h1>Happy Birthday My Favorite Human 💖</h1>
-
+<h1>Counting Days Until Your Birthday ❤️</h1>
 <div id="countdown"></div>
 
-<div class="letter-box">
-    My Dearest Bestie 💕
+<div class="card" id="dailyMessage"></div>
 
-    You are sunshine wrapped in human form.
-    The laughter, the chaos, the memories —
-    everything feels magical with you.
-
-    May this year bring you
-    endless happiness,
-    unstoppable success,
-    and more cake than you can eat 🍰😂
-
-    Thank you for being my forever person.
-    I’m always with you — no matter what ❤️
-</div>
-
-<canvas id="fireworks"></canvas>
+<div class="hearts" id="hearts"></div>
 
 <script>
-    // Countdown Timer
+
+    // 🎂 Set birthday date
     var birthday = new Date("March 25, 2026 00:00:00").getTime();
 
+    var today = new Date();
+    var startDate = new Date("March 18, 2026 00:00:00");
+
+    // Romantic messages for 7 days
+    var messages = [
+        "Day 1 💕\nEvery day with you feels like a blessing I never expected but always needed.",
+        "Day 2 🌹\nYou have no idea how much peace your presence brings into my life.",
+        "Day 3 ✨\nIf I could choose again, I would still choose you — in every lifetime.",
+        "Day 4 💫\nYour smile is my favorite notification.",
+        "Day 5 💖\nI’m secretly counting not just your birthday… but all the moments with you.",
+        "Day 6 🥰\nYou make ordinary days feel magical.",
+        "Day 7 🎂\nTomorrow is your birthday… but honestly, every day with you is worth celebrating."
+    ];
+
+    var diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+
+    if (diff >= 0 && diff < messages.length) {
+        document.getElementById("dailyMessage").innerText = messages[diff];
+    } else if (diff >= messages.length) {
+        document.getElementById("dailyMessage").innerText =
+            "🎉 HAPPY BIRTHDAY MY LOVE 🎉\nYou are my favorite person in this world ❤️";
+    } else {
+        document.getElementById("dailyMessage").innerText =
+            "Something special is coming soon...";
+    }
+
+    // Countdown
     var x = setInterval(function() {
         var now = new Date().getTime();
         var distance = birthday - now;
@@ -120,59 +124,30 @@
 
         if (distance < 0) {
             clearInterval(x);
-            document.getElementById("countdown").innerHTML =
-                "🎉 IT'S YOUR DAYYYYY 🎉";
         }
     }, 1000);
 
+    // Floating hearts
+    function createHeart() {
+        var heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.getElementById("hearts").appendChild(heart);
 
-    // Fireworks Animation
-    var canvas = document.getElementById("fireworks");
-    var ctx = canvas.getContext("2d");
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    function random(min, max) {
-        return Math.random() * (max - min) + min;
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
     }
 
-    function Firework() {
-        this.x = random(0, canvas.width);
-        this.y = random(0, canvas.height / 2);
-        this.radius = random(2, 4);
-        this.color = "hsl(" + random(0, 360) + ", 100%, 60%)";
-        this.life = 100;
-    }
+    setInterval(createHeart, 800);
 
-    var fireworks = [];
-
-    function animate() {
-        requestAnimationFrame(animate);
-        ctx.fillStyle = "rgba(0,0,0,0.2)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        if (Math.random() < 0.08) {
-            fireworks.push(new Firework());
-        }
-
-        fireworks.forEach((f, i) => {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-            ctx.fillStyle = f.color;
-            ctx.fill();
-            f.life--;
-
-            if (f.life <= 0) {
-                fireworks.splice(i, 1);
-            }
-        });
-    }
-
-    animate();
 </script>
 
 </body>
 </html>
+
 
 
